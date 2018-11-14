@@ -41,6 +41,8 @@ Then run the query!
 For now we can leave the MySQL Workbench behind and switch to Eclipse (or any other IDE).
 I have provided you with an demo, so please import that demo into your IDE.
 
+[Hibernate-Tutorial Project](https://github.com/Chsldz/Hibernate-EPortfolio/blob/master/hibernatetutorial.zip)
+
 
 ## Working in the IDE
 First we will have a short look on which classes I have given to your.
