@@ -99,8 +99,36 @@ With this code we tell the session manager to use our hibernate config and throu
 
 No we go on to the `addAuto` method, with this method the Java Object Auto should be saved in our database.
 There for the method recieves all attributes of the "Auto".
+
 ![Method AddAuto](addAuto)
+
 First we need to open a Session. A session is the time where we have a connection to our database. Through the `Session `we can do serveral `Transaction`. A Transaction can be any SQL statement like (update, delete, read, write).
+Also we create a variable to save the AutoID, which is the primary key in our database. We need this to update this dataset in the future.
+`Session session = factory.openSession();
+		Transaction tx = null;
+		Integer autoID = null;`
+
+After that we now `try` to start the transaktion `tx = session.beginTransaction();`
+Now we create a new Object Auto with the given attributes. We will then save the auto with the session and save his primary key.
+```
+Auto auto = new Auto(marke, model, leistung, farbe);
+autoID = (Integer) session.save(auto);
+tx.commit();
+```
+
+After that we have to commit the transaction, the changes are now written in to the database.
+We have to `catch` if there is a problem while commiting and `rollback` the transaktion.
+```
+catch (HibernateException e) {
+	if (tx != null)
+		tx.rollback();
+	e.printStackTrace();
+} finally {
+	session.close();
+}
+```
+
+`Finally` we can close the session, and `return` the `AutoID`.
 
 
 Special thanks to Marvin Kubik
