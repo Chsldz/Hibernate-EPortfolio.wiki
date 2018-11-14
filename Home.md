@@ -39,10 +39,12 @@ For now we can leave the MySQL Workbench behind and switch to Eclipse (or any ot
 I have provided you with an demo, so please import that demo into your IDE.
 
 First we will have a short look on which classes I have given to your.
-- Auto.java   This class is your Object that you want to store in your Database. The attributes in this class represent the columns in the Database. (We don't need to touch this class anymore)
-- Auto.hbm.xml This class is need for Hibernate. This is how Hibernate maps the attributes in the columns. This file looks always the same no matter which database you use. There is also a number of tools to generate the mapping automatically (XDoclet, Middlegen and AndroMDA). (We don't need to touch this class anymore)
-- 
-After that you need to edit your `pom.xml` to add the required plugins for Hibernate.
+- `Auto.java`   This class is your Object that you want to store in your Database. The attributes in this class represent the columns in the Database. (We don't need to touch this class anymore)
+- `Auto.hbm.xml` This class is need for Hibernate. This is how Hibernate maps the attributes in the columns. This file looks always the same no matter which database you use. There is also a number of tools to generate the mapping automatically (XDoclet, Middlegen and AndroMDA). (We don't need to touch this class anymore)
+- `hibernate.cfg.xml` This class configure Hibernate, for example how to set up the connection and which database we are connection to.
+- `ManageAuto.java` This class is our main class. Here we are managing all our cars and work with the database.
+
+To implement hibernate in our project we need to edit the `pom.xml`.
 So paste this code right before `</project>`
 
 `    <dependencies>
@@ -58,7 +60,9 @@ So paste this code right before `</project>`
 	</dependency>
 </dependencies>`
 
-After you saved this file, the plugins should be installed automatically.
+With that hibernate should automatically be downloaded into your project and your ready to configure it.
+
+So let's move on to the `hibernate.cfg.xml`:
 
 
 
