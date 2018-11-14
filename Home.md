@@ -23,7 +23,7 @@ Double click on your create schema, so the query will run in the schema.
 
 Copy the command in to your query. This will create a new Table with serveral columns.
 
-```
+```sql
 create table Auto (
    id INT NOT NULL auto_increment,
    marke VARCHAR(20) default NULL,
@@ -55,7 +55,7 @@ First we will have a short look on which classes I have given to your.
 To implement hibernate in our project we need to edit the `pom.xml`.
 So paste this code right before `</project>`
 
-```
+```xml
     <dependencies>
         <dependency>
            <groupId>org.hibernate</groupId>
@@ -80,7 +80,9 @@ So let's move on to the `hibernate.cfg.xml`:
 In these config we need to fill in some smaller thing.
 Hibernate need to communicate the right driver, so we fill in:
 
-`<property name="hibernate.connection.driver_class">com.mysql.jdbc.Driver</property>`
+```java
+<property name="hibernate.connection.driver_class">com.mysql.jdbc.Driver</property>
+```
 
 In the connection url you need to fill in the name of your schema. Or the webadrress of the database. In our case it should work fine. The additional attributes at the url, are to prevent some problems i had with diffrent timezones.
 Lastly you need to fill in your credentials.
@@ -97,7 +99,7 @@ I provided you for that serveral methods. At the example of the `addAuto` method
 But first we need to configure the Sessionfactory, from which we start each session to the database.
 So put in at the top of the main method this:
 
-```
+```java
 Configuration cfg = new Configuration();
 cfg.configure("hibernate.cfg.xml");
 factory = cfg.buildSessionFactory();
@@ -112,7 +114,7 @@ There for the method recieves all attributes of the "Auto".
 
 First we need to open a Session. A session is the time where we have a connection to our database. Through the `Session `we can do serveral `Transaction`. A Transaction can be any SQL statement like (update, delete, read, write).
 Also we create a variable to save the AutoID, which is the primary key in our database. We need this to update this dataset in the future.
-```
+```java
 Session session = factory.openSession();
 Transaction tx = null;
 Integer autoID = null;
@@ -120,7 +122,7 @@ Integer autoID = null;
 
 After that we now `try` to start the transaktion `tx = session.beginTransaction();`
 Now we create a new Object Auto with the given attributes. We will then save the auto with the session and save his primary key.
-```
+```java
 Auto auto = new Auto(marke, model, leistung, farbe);
 autoID = (Integer) session.save(auto);
 tx.commit();
@@ -128,7 +130,7 @@ tx.commit();
 
 After that we have to commit the transaction, the changes are now written in to the database.
 We have to `catch` if there is a problem while commiting and `rollback` the transaktion.
-```
+```java
 catch (HibernateException e) {
 	if (tx != null)
 		tx.rollback();
