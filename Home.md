@@ -23,14 +23,16 @@ Double click on your create schema, so the query will run in the schema.
 
 Copy the command in to your query. This will create a new Table with serveral columns.
 
-`create table Auto (
+```
+create table Auto (
    id INT NOT NULL auto_increment,
    marke VARCHAR(20) default NULL,
    model  VARCHAR(20) default NULL,
    leistung     INT  default NULL,
    farbe  VARCHAR(20) default NULL,
    PRIMARY KEY (id)
-);`
+);
+```
 
 Then run the query!
 
@@ -51,18 +53,20 @@ First we will have a short look on which classes I have given to your.
 To implement hibernate in our project we need to edit the `pom.xml`.
 So paste this code right before `</project>`
 
-`    <dependencies>
+```
+    <dependencies>
         <dependency>
-        <groupId>org.hibernate</groupId>
-        <artifactId>hibernate-core</artifactId>
-        <version>5.3.7.Final</version>
+           <groupId>org.hibernate</groupId>
+           <artifactId>hibernate-core</artifactId>
+           <version>5.3.7.Final</version>
         </dependency>
 	<dependency>
-    	<groupId>mysql</groupId>
-    	<artifactId>mysql-connector-java</artifactId>
-    	<version>8.0.11</version>
+    	   <groupId>mysql</groupId>
+    	   <artifactId>mysql-connector-java</artifactId>
+    	   <version>8.0.11</version>
 	</dependency>
-</dependencies>`
+</dependencies>
+```
 
 ![Insert the code in your pom.xml](https://github.com/Chsldz/Hibernate-EPortfolio/blob/master/resources/pom.JPG)
 
@@ -91,22 +95,26 @@ I provided you for that serveral methods. At the example of the `addAuto` method
 But first we need to configure the Sessionfactory, from which we start each session to the database.
 So put in at the top of the main method this:
 
-`Configuration cfg = new Configuration();
-		cfg.configure("hibernate.cfg.xml");
-		factory = cfg.buildSessionFactory();`
+```
+Configuration cfg = new Configuration();
+cfg.configure("hibernate.cfg.xml");
+factory = cfg.buildSessionFactory();
+```
 
 With this code we tell the session manager to use our hibernate config and through that to use out Automapping.
 
 No we go on to the `addAuto` method, with this method the Java Object Auto should be saved in our database.
 There for the method recieves all attributes of the "Auto".
 
-![Method AddAuto](addAuto)
+![Method AddAuto](https://github.com/Chsldz/Hibernate-EPortfolio/blob/master/resources/addautoleer.JPG)
 
 First we need to open a Session. A session is the time where we have a connection to our database. Through the `Session `we can do serveral `Transaction`. A Transaction can be any SQL statement like (update, delete, read, write).
 Also we create a variable to save the AutoID, which is the primary key in our database. We need this to update this dataset in the future.
-`Session session = factory.openSession();
-		Transaction tx = null;
-		Integer autoID = null;`
+```
+Session session = factory.openSession();
+Transaction tx = null;
+Integer autoID = null;
+```
 
 After that we now `try` to start the transaktion `tx = session.beginTransaction();`
 Now we create a new Object Auto with the given attributes. We will then save the auto with the session and save his primary key.
@@ -129,6 +137,11 @@ catch (HibernateException e) {
 ```
 
 `Finally` we can close the session, and `return` the `AutoID`.
+
+
+![Method AddAuto](https://github.com/Chsldz/Hibernate-EPortfolio/blob/master/resources/addauto.JPG)
+
+### That's it you saved the Auto into your database! All the other methods are build in the same way so you can now run the application and test if it works!!!
 
 
 Special thanks to Marvin Kubik
