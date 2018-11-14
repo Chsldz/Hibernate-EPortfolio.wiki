@@ -143,6 +143,9 @@ catch (HibernateException e) {
 
 ![Method AddAuto](https://github.com/Chsldz/Hibernate-EPortfolio/blob/master/resources/addauto.JPG)
 
+For your info you can create your own SQL statement as a string and then query them with `
+			session.createSQLQuery(queryString);`. 
+
 ### That's it you saved the Auto into your database! All the other methods are build in the same way so you can now run the application and test if it works!!!
 
 
