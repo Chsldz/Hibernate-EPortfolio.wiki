@@ -71,6 +71,36 @@ With that hibernate should automatically be downloaded into your project and you
 ### hibernate.cfg.xml
 So let's move on to the `hibernate.cfg.xml`:
 
+In these config we need to fill in some smaller thing.
+Hibernate need to communicate the right driver, so we fill in:
+
+`<property name="hibernate.connection.driver_class">com.mysql.jdbc.Driver</property>`
+
+In the connection url you need to fill in the name of your schema. Or the webadrress of the database. In our case it should work fine. The additional attributes at the url, are to prevent some problems i had with diffrent timezones.
+Lastly you need to fill in your credentials.
+
+![Hibernate Configuration](https://github.com/Chsldz/Hibernate-EPortfolio/blob/master/resources/hibernateconfig.JPG)
+
+### ManageAuto.java
+
+So what's about this class?
+After you made this tutorial you can play in here with the database connection, try and error, test and understand Hibernate.
+
+I provided you for that serveral methods. At the example of the `addAuto` method I will show you how to set up a hibernate connection.
+
+But first we need to configure the Sessionfactory, from which we start each session to the database.
+So put in at the top of the main method this:
+
+`Configuration cfg = new Configuration();
+		cfg.configure("hibernate.cfg.xml");
+		factory = cfg.buildSessionFactory();`
+
+With this code we tell the session manager to use our hibernate config and through that to use out Automapping.
+
+No we go on to the `addAuto` method, with this method the Java Object Auto should be saved in our database.
+There for the method recieves all attributes of the "Auto".
+![Method AddAuto](addAuto)
+First we need to open a Session. A session is the time where we have a connection to our database. Through the `Session `we can do serveral `Transaction`. A Transaction can be any SQL statement like (update, delete, read, write).
 
 
 Special thanks to Marvin Kubik
