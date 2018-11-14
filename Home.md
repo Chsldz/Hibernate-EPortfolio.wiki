@@ -60,6 +60,8 @@ So paste this code right before `</project>`
 	</dependency>
 </dependencies>`
 
+![Insert the code in your pom.xml](https://github.com/Chsldz/Hibernate-EPortfolio/blob/master/resources/pom.JPG)
+
 With that hibernate should automatically be downloaded into your project and your ready to configure it.
 
 So let's move on to the `hibernate.cfg.xml`:
