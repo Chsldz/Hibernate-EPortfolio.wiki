@@ -35,6 +35,31 @@ Then run the query!
 
 ![Create a table](https://github.com/Chsldz/Hibernate-EPortfolio/blob/master/resources/createtable.jpg)
 
+For now we can leave the MySQL Workbench behind and switch to Eclipse (or any other IDE).
+I have provided you with an demo, so please import that demo into your IDE.
+
+First we will have a short look on which classes I have given to your.
+- Auto.java   This class is your Object that you want to store in your Database. The attributes in this class represent the columns in the Database. (We don't need to touch this class anymore)
+- Auto.hbm.xml This class is need for Hibernate. This is how Hibernate maps the attributes in the columns. This file looks always the same no matter which database you use. There is also a number of tools to generate the mapping automatically (XDoclet, Middlegen and AndroMDA). (We don't need to touch this class anymore)
+- 
+After that you need to edit your `pom.xml` to add the required plugins for Hibernate.
+So paste this code right before `</project>`
+
+`    <dependencies>
+        <dependency>
+        <groupId>org.hibernate</groupId>
+        <artifactId>hibernate-core</artifactId>
+        <version>5.3.7.Final</version>
+        </dependency>
+	<dependency>
+    	<groupId>mysql</groupId>
+    	<artifactId>mysql-connector-java</artifactId>
+    	<version>8.0.11</version>
+	</dependency>
+</dependencies>`
+
+After you saved this file, the plugins should be installed automatically.
+
 
 
 Special thanks to Marvin Kubik
