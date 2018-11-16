@@ -7,7 +7,7 @@ In order to do this tutorial you need serveral things to have installed on your 
     [Download MySQL](https://dev.mysql.com/downloads/installer/)
 
 If you need help with your MySQL installation you can look up here, it's from antoher E-Portfolio:
-[Installtion help for MySQL](https://github.com/Marv1104/E-Portfolio-MySQL/blob/master/Ressources/MySQL_Installation.pdf)
+[Installtion help for MySQL](https://github.com/Marv1104/E-Portfolio-MySQL/blob/master/Ressources/Installation/MySQL_Installation.pdf)
 
 
 With these programms you are ready to do the tutorial
